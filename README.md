@@ -46,7 +46,18 @@ Java Servlet/JSP와 MySQL로 구현했습니다.
 ## 실행 방법
 
 1. MySQL에서 `sql/sqld_project.sql` 을 실행해 데이터베이스와 테이블을 만듭니다.
-2. Java 웹 프로젝트를 Tomcat에서 실행하고 `http://localhost:8080` 으로 접속합니다.
+2. `UserDAO.java`, `WrongAnswerDAO.java`, `WrongAnswerServlet.java`의 `YOUR_DB_PASSWORD`를 본인 MySQL 비밀번호로 바꿉니다.
+3. `src/main` 을 Tomcat 웹 프로젝트로 실행하고 `http://localhost:8080` 으로 접속합니다.
+
+## 프로젝트 구조
+
+```
+src/main/java/sqld/model   DAO·DTO (UserDAO, WrongAnswerDAO 등, JDBC로 DB 접근)
+src/main/java/sqld/web     서블릿 (UserServlet, WrongAnswerServlet, 인코딩 필터)
+src/main/webapp            JSP 화면 (로그인, 오답 목록, CBT, 모의고사, 통계)
+sql/                       테이블 생성 스크립트
+docs/                      ERD, 보고서, 실행 화면
+```
 
 ## 자료
 
